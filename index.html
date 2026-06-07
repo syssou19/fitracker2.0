@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Manon · Silhouette & Fessier Bombé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose: #e8a0b4;
+  --rose-light: #f5d5de;
+  --rose-dark: #c77a91;
+  --blush: #fef0f3;
+  --peach: #f9c4a8;
+  --gold: #d4a574;
+  --cream: #fdf8f5;
+  --charcoal: #2d2a2e;
+  --text: #3d3a3e;
+  --text-light: #7a7580;
+  --white: #ffffff;
+  --success: #7bc4a0;
+  --success-light: #e8f5ee;
+  --warning: #f0c060;
+  --danger: #e07070;
+  --bg: linear-gradient(135deg, #fdf8f5 0%, #fef0f3 50%, #f5e6ea 100%);
+  --card-shadow: 0 2px 16px rgba(200,120,145,0.10);
+  --card-radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+h1,h2,h3 { font-family: 'Cormorant Garamond', serif; }
+
+/* NAV */
+.nav {
+  position: fixed; bottom:0; left:0; right:0;
+  background: var(--white);
+  border-top: 1px solid var(--rose-light);
+  display: flex; justify-content: space-around;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  z-index: 1000;
+  box-shadow: 0 -2px 12px rgba(200,120,145,0.08);
+}
+.nav-btn {
+  background: none; border: none;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 600;
+  color: var(--text-light); cursor: pointer; padding: 4px 12px;
+  transition: color 0.2s;
+}
+.nav-btn.active { color: var(--rose-dark); }
+.nav-btn svg { width: 24px; height: 24px; }
+
+/* SCREENS */
+.screen { display: none; padding: 20px 16px; animation: fadeIn 0.3s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* HEADER */
+.header { text-align: center; padding: 16px 0 12px; }
+.header h1 { font-size: 26px; color: var(--rose-dark); font-weight: 700; }
+.header .subtitle { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+
+/* MOTIVATION */
+.motivation-card {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--peach) 100%);
+  color: var(--white); border-radius: var(--card-radius);
+  padding: 16px 20px; margin: 12px 0 20px; text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-style: italic; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(232,160,180,0.3); line-height: 1.4;
+}
+
+/* CARDS */
+.card {
+  background: var(--white); border-radius: var(--card-radius);
+  padding: 16px; margin-bottom: 12px;
+  box-shadow: var(--card-shadow); border: 1px solid rgba(232,160,180,0.12);
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700; color: var(--charcoal); margin-bottom: 8px;
+}
+
+/* WEEK TABS */
+.week-tab-row { display: flex; gap: 6px; margin-bottom: 14px; }
+.week-tab {
+  flex: 1; padding: 12px 4px; border-radius: 12px;
+  border: 2px solid var(--rose-light); background: var(--white);
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+  color: var(--text-light); cursor: pointer; transition: all 0.2s; position: relative;
+}
+.week-tab.active { border-color: var(--rose); background: var(--blush); color: var(--rose-dark); }
+.week-tab.complete { border-color: var(--success); }
+.week-tab.complete.active { background: var(--success-light); }
+.week-tab .wcheck { display: block; font-size: 11px; color: var(--success); margin-top: 1px; }
+
+.week-banner {
+  background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+  color: var(--white); border-radius: var(--card-radius);
+  padding: 12px 16px; margin-bottom: 16px; text-align: center;
+  font-weight: 600; font-size: 13px; box-shadow: 0 4px 16px rgba(200,120,145,0.2);
+}
+
+/* SESSION CARDS */
+.session-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.session-card {
+  background: var(--white); border-radius: var(--card-radius);
+  padding: 16px 12px; text-align: center; cursor: pointer;
+  border: 2px solid var(--rose-light); transition: all 0.25s;
+  box-shadow: var(--card-shadow); position: relative;
+}
+.session-card.optional { grid-column: 1 / -1; opacity: 0.95; border-style: dashed; }
+.session-card:active { transform: scale(0.97); }
+.session-card.done { border-color: var(--success); background: var(--success-light); border-style: solid; }
+.session-card .letter { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--rose-dark); }
+.session-card .label { font-size: 11px; color: var(--text-light); margin-top: 4px; font-weight: 600; }
+.session-card .session-status { font-size: 10px; margin-top: 6px; font-weight: 700; color: var(--text-light); }
+.session-card.done .session-status { color: var(--success); }
+.opt-badge { font-size: 9px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.session-check {
+  position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--success); color: var(--white);
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.big-check {
+  width: 76px; height: 76px; border-radius: 50%; background: var(--success); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 42px; font-weight: 700; margin: 0 auto 12px; box-shadow: 0 4px 24px rgba(123,196,160,0.4);
+}
+
+/* WORKOUT VIEW */
+.workout-header {
+  background: linear-gradient(135deg, var(--rose-dark) 0%, var(--rose) 100%);
+  color: var(--white); border-radius: var(--card-radius);
+  padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 4px 20px rgba(200,120,145,0.25);
+}
+.workout-header h2 { font-size: 22px; margin-bottom: 4px; }
+.workout-header .meta { font-size: 12px; opacity: 0.9; }
+.back-btn {
+  background: rgba(255,255,255,0.2); border: none; color: var(--white);
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+  padding: 6px 14px; border-radius: 20px; cursor: pointer; margin-bottom: 10px; display: inline-block;
+}
+
+/* SECTION HEADERS */
+.section-header {
+  font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--rose-dark);
+  margin: 20px 0 10px; border-left: 3px solid var(--rose); padding-left: 12px;
+}
+
+/* EXERCISE CARD */
+.exo-card {
+  background: var(--white); border-radius: var(--card-radius);
+  padding: 14px 16px; margin-bottom: 10px; box-shadow: var(--card-shadow);
+  border-left: 4px solid var(--rose);
+}
+.exo-card[data-cat="fessiers"] { border-left-color: #e87fa0; }
+.exo-card[data-cat="ischios"] { border-left-color: #d4a574; }
+.exo-card[data-cat="quadriceps"] { border-left-color: #7bc4a0; }
+.exo-card[data-cat="dos"] { border-left-color: #7aadd4; }
+.exo-card[data-cat="epaules"] { border-left-color: #b08ad6; }
+.exo-card[data-cat="pectoraux"] { border-left-color: #e0a070; }
+.exo-card[data-cat="bras"] { border-left-color: #d69ab0; }
+.exo-card[data-cat="mollets"] { border-left-color: #9ec0a0; }
+.exo-card[data-cat="core"] { border-left-color: #80c0c0; }
+.exo-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.exo-name { font-weight: 700; font-size: 14px; color: var(--charcoal); flex:1; }
+.exo-focus { font-size: 10px; color: var(--gold); font-weight: 700; }
+.exo-muscles { font-size: 11px; color: var(--text-light); }
+.exo-params { font-size: 11px; color: var(--text-light); margin-bottom: 6px; }
+.exo-params span { margin-right: 10px; }
+.exo-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+.exo-action-btn {
+  background: var(--blush); border: 1px solid var(--rose-light); border-radius: 8px;
+  padding: 5px 10px; font-size: 11px; font-family: 'Nunito',sans-serif; font-weight: 600;
+  color: var(--rose-dark); cursor: pointer; display: flex; align-items: center; gap: 4px;
+}
+
+/* CHARGE SUGGESTION */
+.charge-suggestion {
+  background: linear-gradient(135deg, var(--success-light), #f0faf5);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 10px;
+  font-size: 12px; color: #4a8a6a; border: 1px solid rgba(123,196,160,0.3); line-height: 1.4;
+}
+.charge-suggestion .emoji { font-size: 16px; }
+
+/* SET LOGGING */
+.sets-grid { display: flex; flex-direction: column; gap: 6px; }
+.set-row { display: flex; align-items: center; gap: 8px; background: var(--cream); border-radius: 10px; padding: 8px 10px; }
+.set-label { font-weight: 700; font-size: 12px; color: var(--rose-dark); min-width: 28px; text-align: center; }
+.set-input {
+  width: 56px; text-align: center; border: 1.5px solid var(--rose-light);
+  border-radius: 8px; padding: 6px 4px; font-size: 14px; font-family: 'Nunito',sans-serif;
+  font-weight: 600; background: var(--white); color: var(--charcoal);
+}
+.set-input:focus { outline: none; border-color: var(--rose); }
+.set-unit { font-size: 11px; color: var(--text-light); min-width: 24px; }
+.set-check {
+  width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--rose-light);
+  background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: all 0.2s; flex-shrink:0;
+}
+.set-check.done { background: var(--success); border-color: var(--success); color: var(--white); }
+
+/* REST TIMER */
+.rest-timer {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+  color: var(--white); text-align: center; padding: 12px; z-index: 999;
+  transform: translateY(-100%); transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.rest-timer.active { transform: translateY(0); }
+.rest-timer .timer-display { font-size: 36px; font-weight: 700; font-family: 'Cormorant Garamond', serif; }
+.rest-timer .timer-label { font-size: 12px; opacity: 0.9; }
+.timer-btns { display: flex; gap: 8px; justify-content: center; margin-top: 6px; }
+.timer-btn {
+  background: rgba(255,255,255,0.2); border: none; color: var(--white);
+  padding: 4px 14px; border-radius: 16px; font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 12px; cursor: pointer;
+}
+
+/* WOD CARD */
+.wod-card {
+  background: linear-gradient(135deg, #fff5e6, #fff0f3);
+  border-radius: var(--card-radius); padding: 16px; margin-bottom: 12px; border: 1px solid rgba(232,160,180,0.2);
+}
+.wod-title { font-family: 'Cormorant Garamond',serif; font-size: 18px; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+.wod-format { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+.wod-detail { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
+.wod-why { font-size: 11px; color: var(--text-light); font-style: italic; margin-bottom: 10px; padding-left: 8px; border-left: 2px solid var(--rose-light); }
+.wod-log { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wod-log input {
+  flex: 1; min-width: 100px; border: 1.5px solid var(--rose-light); border-radius: 8px;
+  padding: 8px 12px; font-family: 'Nunito',sans-serif; font-size: 13px; background: var(--white);
+}
+.wod-log input:focus { outline: none; border-color: var(--rose); }
+
+/* SCORE */
+.score-card {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+  border-radius: var(--card-radius); padding: 20px; text-align: center; color: var(--white);
+  margin: 16px 0; box-shadow: 0 4px 24px rgba(232,160,180,0.3);
+}
+.score-value { font-family: 'Cormorant Garamond',serif; font-size: 48px; font-weight: 700; }
+.score-label { font-size: 13px; opacity: 0.9; }
+
+.finish-workout-btn {
+  width: 100%; padding: 16px; border: none; border-radius: var(--card-radius);
+  background: linear-gradient(135deg, var(--rose-dark), var(--rose)); color: var(--white);
+  font-family: 'Nunito',sans-serif; font-size: 16px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(200,120,145,0.3); transition: transform 0.2s;
+}
+.finish-workout-btn:active { transform: scale(0.98); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(45,42,46,0.5); z-index: 2000;
+  display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  background: var(--white); border-radius: 20px 20px 0 0;
+  padding: 24px 20px max(20px, env(safe-area-inset-bottom));
+  width: 100%; max-width: 500px; max-height: 80vh; overflow-y: auto; animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-close {
+  background: var(--cream); border: none; width: 36px; height: 36px; border-radius: 50%;
+  font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  float: right; color: var(--text-light);
+}
+
+/* HISTORY */
+.history-item {
+  background: var(--white); border-radius: 12px; padding: 14px 16px; margin-bottom: 8px;
+  box-shadow: var(--card-shadow); display: flex; justify-content: space-between; align-items: center;
+}
+.history-item .left { flex:1; }
+.history-item .date { font-size: 12px; color: var(--text-light); }
+.history-item .session-name { font-weight: 700; font-size: 14px; color: var(--charcoal); }
+.history-item .score-badge {
+  background: linear-gradient(135deg, var(--rose), var(--peach)); color: var(--white);
+  border-radius: 10px; padding: 4px 12px; font-weight: 700; font-size: 14px;
+}
+
+/* SETTINGS */
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--rose-light); }
+.setting-label { font-weight: 600; font-size: 14px; }
+.setting-desc { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.meso-group-label { font-size: 11px; font-weight: 700; color: var(--rose-dark); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.reset-btn {
+  width: 100%; padding: 14px; border: 2px solid var(--danger); border-radius: var(--card-radius);
+  background: var(--white); color: var(--danger); font-family:'Nunito',sans-serif;
+  font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 20px;
+}
+
+/* WARMUP / CORE */
+.warmup-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(232,160,180,0.1); }
+.warmup-item:last-child { border-bottom: none; }
+.warmup-bullet { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); flex-shrink:0; }
+.warmup-text { font-size: 13px; flex:1; }
+.warmup-video {
+  background: var(--blush); border: 1px solid var(--rose-light); border-radius: 6px;
+  padding: 3px 8px; font-size: 10px; color: var(--rose-dark); cursor: pointer; text-decoration: none; font-weight: 600;
+}
+.core-list { list-style: none; }
+.core-list li { font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(232,160,180,0.1); }
+.core-list li:last-child { border-bottom: none; }
+.core-rounds { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div class="rest-timer" id="restTimer">
+  <div class="timer-label">Repos</div>
+  <div class="timer-display" id="timerDisplay">0:00</div>
+  <div class="timer-btns">
+    <button class="timer-btn" onclick="addTime(-15)">-15s</button>
+    <button class="timer-btn" onclick="skipTimer()">Passer ▶</button>
+    <button class="timer-btn" onclick="addTime(15)">+15s</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- HOME -->
+<div class="screen active" id="homeScreen">
+  <div class="header">
+    <h1>Silhouette & Fessier</h1>
+    <div class="subtitle">Programme 2× · 6 semaines</div>
+  </div>
+  <div class="motivation-card" id="homeMotivation"></div>
+  <div class="card-title" style="margin-bottom:10px;">Semaines</div>
+  <div class="week-tab-row" id="weekTabs"></div>
+  <div class="week-banner" id="weekBanner"></div>
+  <div class="card-title" style="margin-bottom:10px;">Séances de la semaine</div>
+  <div class="session-grid" id="sessionGrid"></div>
+</div>
+
+<!-- WORKOUT -->
+<div class="screen" id="workoutScreen"></div>
+
+<!-- HISTORY -->
+<div class="screen" id="historyScreen">
+  <div class="header"><h1>Historique</h1><div class="subtitle">Tes séances passées</div></div>
+  <div id="historyList"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="screen" id="settingsScreen">
+  <div class="header"><h1>Réglages</h1></div>
+  <div class="card"><div class="card-title">Progression</div><div id="progressInfo"></div></div>
+  <button class="reset-btn" onclick="resetAll()">🗑 Réinitialiser toutes les données</button>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showScreen('home')" id="navHome">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001 1h4a1 1 0 001-1v-5a1 1 0 011-1h2a1 1 0 011 1v5"/></svg>
+    Séances
+  </button>
+  <button class="nav-btn" onclick="showScreen('history')" id="navHistory">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    Historique
+  </button>
+  <button class="nav-btn" onclick="showScreen('settings')" id="navSettings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    Réglages
+  </button>
+</nav>
+
+<script>
+// ═══════════════════════════════════════ DATA ═══════════════════════════════════════
+
+const MOTIVATION_QUOTES = [
+  "Chaque rep te rapproche de la meilleure version de toi ✨",
+  "T'es là, c'est déjà la moitié du chemin 💪",
+  "Ton corps peut le faire, ton esprit doit y croire 🌟",
+  "Aujourd'hui tu plantes les graines, demain tu récolteras 🌸",
+  "La seule séance que tu regrettes, c'est celle que t'as pas faite 🔥",
+  "Tu ne deviens pas forte par hasard, mais par choix 🦋",
+  "Fais-toi confiance, t'es plus forte que tu ne le crois 💗",
+  "Régularité > Perfection · Tu gères 🎯",
+  "La force se construit un set à la fois 🏋️‍♀️",
+  "Ce qui compte c'est de se présenter · Le reste suit ✨",
+  "Ton futur corps te remercie déjà 🌺",
+  "Une rep de plus que la dernière fois = progrès 📈",
+  "La discipline bat la motivation tous les jours 💪",
+  "T'as survécu à des gardes de nuit, cette séance c'est rien pour toi 😉",
+  "Deux séances qui comptent valent mieux que cinq à moitié 🌷",
+];
+
+const CHARGE_MESSAGES = [
+  {tpl: "La dernière fois c'était {old} kg — on tente {new} kg ? Tu vas assurer 💪"},
+  {tpl: "{old} kg c'est validé ! On passe à {new} kg, t'es prête 🔥"},
+  {tpl: "T'as géré {old} kg comme une pro — {new} kg aujourd'hui ? 🌟"},
+  {tpl: "{old} kg ✓ → {new} kg · Fais-toi confiance, t'es capable 💗"},
+  {tpl: "Tu maîtrises {old} kg · {new} kg c'est juste un petit cran, go ! ✨"},
+  {tpl: "{new} kg aujourd'hui ? Après {old} kg t'es largement prête 🦋"},
+];
+
+const WARMUP = [
+  {name:"Assault Bike, Rameur ou Escalier léger", duration:"3 min", yt:"echauffement+cardio+salle"},
+  {name:"Banded Glute Bridge", duration:"20 reps", yt:"banded+glute+bridge+activation"},
+  {name:"Banded Monster Walk", duration:"15 pas/côté", yt:"banded+monster+walk+technique"},
+  {name:"Abduction debout élastique", duration:"15/côté", yt:"abduction+debout+elastique+fessier"},
+  {name:"World's Greatest Stretch", duration:"5/côté", yt:"world+greatest+stretch+technique"},
+];
+
+// reps may be a range string like "8-10"; repsTarget = low end (used for placeholder + scoring)
+function makeExo(id, name, focus, muscles, sets, reps, tempo, rest, startWeight, increment, cat, yt, desc, unilateral=false, isBodyweight=false) {
+  const repsStr = String(reps);
+  const repsTarget = parseInt(repsStr.split('-')[0]) || 0;
+  return {id, name, focus, muscles, sets, reps: repsStr, repsTarget, tempo, rest, startWeight, increment, cat, yt, desc, unilateral, isBodyweight};
+}
+
+const SESSIONS = {
+  A: {
+    name: "Glute Power + Push + Bras",
+    optional: false,
+    exercises: [
+      makeExo("a1","Hip Thrust Booty Builder","Extension contractée","Fessiers",4,"8-10","2-1-1-2",90,30,5,"fessiers","hip+thrust+booty+builder+machine+technique","Dos contre le pad, pieds à plat largeur des hanches. Descendre les hanches en contrôlant, pousser fort vers le haut en serrant les fessiers, maintenir 2s en haut. Ne pas cambrer le bas du dos."),
+      makeExo("a2","Presse à cuisses pieds hauts & larges","Étirement chargé","Quadriceps · Fessiers",3,"10-12","3-1-1-0",90,50,5,"fessiers","presse+cuisses+pieds+hauts+fessiers+technique","Pieds hauts et larges sur la plateforme. Descendre lentement profond (3s) pour étirer les fessiers, pousser à travers les talons. Ne pas décoller le bas du dos."),
+      makeExo("a3","RDL haltères","Hinge ischio-fessier","Ischio-jambiers · Fessiers",3,"10-12","3-1-1-0",90,12,2.5,"ischios","romanian+deadlift+halteres+technique+femme","Haltères devant les cuisses, jambes quasi tendues. Pousser les fesses vers l'arrière, descendre (3s) jusqu'à l'étirement des ischios, remonter en serrant les fessiers."),
+      makeExo("a4","Abduction machine","Galbe latéral","Moyen fessier",3,"15-20","2-1-1-2",60,42,5,"fessiers","abduction+machine+fessiers+technique","Assise droite, dos collé. Écarter les cuisses en contrôlant, maintenir 2s en ouverture max, revenir lentement. Pousser avec les genoux."),
+      makeExo("a5","Développé convergente Panatta","Push / équilibre","Pectoraux · Triceps",3,"10-12","2-1-1-0",75,null,5,"pectoraux","développé+convergent+machine+pectoraux+technique","Poignées en main, coudes à 45°. Pousser en expirant, descendre lentement (2s). Omoplates serrées contre le dossier."),
+      makeExo("a6","Tirage horizontal machine","Dos épaisseur","Dos · Biceps",3,"10-12","2-1-1-1",75,30,5,"dos","tirage+horizontal+machine+technique","Buste droit, tirer vers le nombril en serrant les omoplates (1s hold), relâcher lentement. Ne pas se balancer."),
+      makeExo("a7","Élévations latérales câble","Delt latéral","Deltoïdes latéraux",3,"12-15","2-0-1-1",45,5,2.5,"epaules","elevation+laterale+cable+un+bras+technique","De côté par rapport à la poulie basse. Monter le bras tendu à hauteur d'épaule, maintenir 1s, redescendre (2s).",true),
+      makeExo("a8","Extension triceps corde","Triceps","Triceps",3,"12-15","2-0-1-1",60,null,2.5,"bras","extension+triceps+corde+poulie+technique","Coudes collés au corps. Étendre les bras vers le bas en écartant la corde en fin de mouvement, contracter, remonter lentement (2s)."),
+    ],
+    core: {rounds:2, exercises:["Pallof Press câble — 8/côté (hold 3s)","Planche avant-bras — 30-40s"]},
+    coreYt: ["pallof+press+cable+technique+core","planche+avant+bras+gainage+technique"],
+    bonus: "Mollets debout 3×15-20 si elle a le temps (machine ou presse).",
+  },
+  B: {
+    name: "Glute Shape + Pull + Épaules",
+    optional: false,
+    exercises: [
+      makeExo("b1","Bulgarian Split Squat buste penché","Étirement unilatéral","Quadriceps · Fessiers",3,"10","2-1-1-0",75,6,2.5,"fessiers","bulgarian+split+squat+buste+penche+fessier","Pied arrière sur banc, pied avant loin devant. PENCHER LE BUSTE ~30° vers l'avant (clé de l'étirement fessier). Descendre le genou arrière vers le sol (2s), pousser sur le talon avant. Buste penché maintenu.",true),
+      makeExo("b2","Extension dos rond chaise romaine","Étirement hinge","Fessiers · Ischio",3,"12-15","2-1-1-2",75,0,5,"fessiers","back+extension+glute+focus+round+back","Coussins au pli de hanche. Dos VOLONTAIREMENT arrondi (thoracique, menton rentré). Descendre en contrôle, remonter en poussant la hanche, S'ARRÊTER aligné tronc/jambes — PAS d'hyperextension lombaire. Squeeze fessier 1-2s. Plaque contre la poitrine quand le PDC est facile.",false,true),
+      makeExo("b3","Kickback machine","Isolation","Fessiers",3,"12-15","2-0-1-2",60,null,5,"fessiers","kickback+machine+fessiers+technique","Pied contre la plateforme. Pousser la jambe vers l'arrière en contractant fort le fessier, maintenir 2s, revenir lentement (2s). Pas d'élan.",true),
+      makeExo("b4","Abduction machine","Galbe latéral (2e dose)","Moyen fessier",3,"15-20","2-1-1-2",60,42,5,"fessiers","abduction+machine+fessiers+technique","Identique à la séance A. Continue de progresser en charge."),
+      makeExo("b5","Leg Curl assis","Flexion genou","Ischio-jambiers",3,"10-12","3-0-1-1",75,null,5,"ischios","leg+curl+assis+machine+technique","Rouleau devant les chevilles. Plier les jambes sous le siège (1s), maintenir 1s, relâcher lentement (3s). Hanches restent calées."),
+      makeExo("b6","Lat Pulldown prise large","Dos largeur / V-taper","Grand dorsal",3,"10-12","2-1-1-1",75,28,5,"dos","lat+pulldown+prise+large+technique","Prise large, tirer vers la poitrine en sortant le torse, maintenir 1s en bas, remonter lentement. Ne pas trop se pencher en arrière."),
+      makeExo("b7","Reverse Fly machine","Rear delt / posture","Deltoïde post · Rhomboïdes",3,"15","2-0-1-2",60,10,2.5,"epaules","reverse+fly+machine+pec+deck+inverse+technique","Face au pec deck (poignées en avant). Ouvrir les bras vers l'arrière, légère flexion des coudes, contracter 2s, revenir lentement."),
+      makeExo("b8","Élévations latérales câble","Delt latéral (2e dose)","Deltoïdes latéraux",3,"12-15","2-0-1-1",45,5,2.5,"epaules","elevation+laterale+cable+un+bras+technique","Identique à la séance A.",true),
+    ],
+    core: {rounds:2, exercises:["Dead Bug — 10/côté","Gainage latéral — 25-35s/côté"]},
+    coreYt: ["dead+bug+exercice+technique","gainage+lateral+technique"],
+    bonus: null,
+  },
+  C: {
+    name: "Bonus Bouclage",
+    optional: true,
+    exercises: [
+      makeExo("c1","Abduction machine (burnout)","Pump galbe latéral","Moyen fessier",2,"20-25","2-0-1-1",45,42,5,"fessiers","abduction+machine+fessiers+technique","Séries longues, on brûle. Charge un peu plus légère que A/B, on cherche le pump."),
+      makeExo("c2","Leg Extension","Quad direct","Quadriceps",3,"12-15","2-0-1-1",60,null,5,"quadriceps","leg+extension+machine+technique","Tendre les jambes, maintenir 1s en haut, redescendre lentement. Comble le quad direct manquant en A+B."),
+      makeExo("c3","Curl biceps haltères","Bras","Biceps",3,"12","2-0-1-0",60,5,2.5,"bras","curl+biceps+halteres+technique","Coudes fixes le long du corps, monter en contractant, descendre en contrôle."),
+      makeExo("c4","Mollets debout","Mollets","Mollets",3,"15-20","2-1-1-1",45,null,5,"mollets","mollets+debout+machine+technique","Monter sur la pointe des pieds au max, maintenir 1s en haut, descendre en étirant. Amplitude complète."),
+      makeExo("c5","Hip Thrust (pump léger)","Volume fessier bonus","Fessiers",2,"15","2-0-1-1",60,25,5,"fessiers","hip+thrust+booty+builder+machine+technique","Charge légère, focus contraction et pump. Squeeze en haut."),
+    ],
+    core: null,
+    coreYt: [],
+    bonus: "Ajoute un WOD long de la banque si tu veux taper la dépense.",
+  }
+};
+
+// 12 WODs — aucun ne se répète sur le bloc (A+B sur 6 semaines = 12 séances)
+const WOD_BANK = [
+  {name:"Pistons", format:"EMOM 10 min", detail:"• Min impaire : Sled Push 15m (lourd)\n• Min paire : KB Swing × 12 (16 kg)", why:"Puissance d'extension de hanche + conditioning — transfert fessier direct.", yt:"sled+push+technique+debutant"},
+  {name:"Le Métronome", format:"5 rounds · repos = durée de l'effort", detail:"• Rameur 250m\n• Récup = le temps que tu as mis à ramer (ratio 1:1)", why:"Capacité lactique et pacing, full-body pull sans impact.", yt:"rameur+technique+debutant"},
+  {name:"Escalier Solo", format:"6 rounds · 45s / 45s", detail:"Machine escalier :\n• 45s rythme soutenu\n• 45s rythme lent (récup active)\n× 6", why:"Endurance glute/quad low-impact. L'escalier seul, car difficile à enchaîner proprement avec autre chose.", yt:"machine+escalier+stairmaster+technique"},
+  {name:"Carry & Step", format:"4 tours · For time", detail:"• Farmer Carry 40m (KB lourdes)\n• Box Step-Up × 10/côté", why:"Grip, posture et glute/quad unilatéral. Pur transfert Hyrox.", yt:"farmer+carry+technique"},
+  {name:"Cardio Tonique", format:"AMRAP 8 min", detail:"• Burpee SANS pompe × 6 (descente planche → remontée, pas de pompe au sol)\n• Goblet Squat × 10\n• Assault Bike 10 cal", why:"Introduit le burpee en version régressée : qualité athlétique totale (transition sol-debout, cardio, coordination, gainage) sans la pompe qu'elle ne maîtrise pas encore.", yt:"burpee+sans+pompe+debutant+technique"},
+  {name:"Lunge Express", format:"AMRAP 8 min", detail:"• Sandbag Walking Lunge 20m\n• Wall Ball × 10 (6 kg)", why:"Glute/quad unilatéral sous fatigue + pattern squat-to-press. Transfert Hyrox sandbag lunge.", yt:"sandbag+walking+lunge+technique"},
+  {name:"Sled Sandwich", format:"3 tours · For time", detail:"• Sled Push 20m\n• Sled Pull (corde) 20m\n• Assault Bike 10 cal", why:"Force horizontale push + pull, gros stimulus jambes/fessier.", yt:"sled+push+pull+technique"},
+  {name:"L'Échelle", format:"Ascendant · For time", detail:"• Rameur 5 / 10 / 15 cal\n• Goblet Squat 5 / 10 / 15\n→ 3 paliers, la dose monte", why:"Volume squat + cardio pull, dose progressive.", yt:"goblet+squat+technique+femme"},
+  {name:"Tempête", format:"5 rounds · For time", detail:"• Burpee step-up × 8 (on recule/avance les pieds un par un, toujours sans pompe)\n• Ski Erg 12 cal", why:"Progression du burpee : version step-up, plus de contrôle et d'amplitude. Couplé au Ski Erg (haut du corps) pour un stimulus full-body.", yt:"burpee+step+up+technique"},
+  {name:"Broad & Bike", format:"4 rounds · 60s repos", detail:"• Broad Jump × 6\n• Assault Bike 12 cal", why:"Explosivité horizontale (recrutement fessier max) + cardio.", yt:"broad+jump+technique+debutant"},
+  {name:"Le Grimpeur", format:"For time", detail:"• Escalier 90s\n• Goblet Carry 30m\n• Escalier 60s\n• Goblet Carry 30m", why:"Escalier couplé à un carry simple (transition facile, pas technique), glute + cardio.", yt:"machine+escalier+stairmaster+technique"},
+  {name:"Goblet Pyramid", format:"For time", detail:"• Goblet Squat 10-8-6-4-2\n• Rameur 100m entre chaque palier", why:"Volume quad/glute décroissant + récup active au rameur.", yt:"goblet+squat+technique+femme"},
+];
+
+const TOTAL_WEEKS = 6;
+const RIR_BY_WEEK = ["3","3","2","2","1-2","1-2"]; // S1..S6
+
+// WOD assignment: A and B cover all 12 across 6 weeks, no repeat. C offset by 6 (bonus).
+function getWodForSession(week, sessionKey) {
+  const base = (week - 1) * 2;
+  let idx;
+  if (sessionKey === 'A') idx = base;
+  else if (sessionKey === 'B') idx = base + 1;
+  else idx = base + 6; // C (optional bonus)
+  return WOD_BANK[((idx % 12) + 12) % 12];
+}
+
+// ═══════════════════════════════════════ STATE ═══════════════════════════════════════
+
+let state = loadState();
+
+function defaultState() {
+  return { currentWeek: 1, history: [], exerciseData: {}, wodData: {}, activeWorkout: null };
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem('manon_silhouette_state');
+    const parsed = s ? JSON.parse(s) : {};
+    return {...defaultState(), ...parsed};
+  } catch(e) { return defaultState(); }
+}
+function saveState() { localStorage.setItem('manon_silhouette_state', JSON.stringify(state)); }
+
+function getExoKey(sessionKey, exoId, week) { return `${sessionKey}_${exoId}_w${week}`; }
+
+function getLastExoData(sessionKey, exoId, currentWeek) {
+  for (let w = currentWeek - 1; w >= 1; w--) {
+    const key = getExoKey(sessionKey, exoId, w);
+    if (state.exerciseData[key]) return state.exerciseData[key];
+  }
+  return null;
+}
+
+function isSessionDone(week, sessionKey) {
+  return state.history.some(h => h.week === week && h.sessionKey === sessionKey);
+}
+// Week is "complete" when the 2 main sessions (A+B) are done; C is optional bonus
+function isWeekComplete(week) { return isSessionDone(week,'A') && isSessionDone(week,'B'); }
+
+// ═══════════════════════════════════════ TIMER ═══════════════════════════════════════
+
+let timerInterval = null, timerSeconds = 0;
+function startTimer(seconds) {
+  clearInterval(timerInterval);
+  timerSeconds = seconds;
+  document.getElementById('restTimer').classList.add('active');
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerSeconds--; updateTimerDisplay();
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      if (navigator.vibrate) navigator.vibrate([200,100,200,100,200]);
+      setTimeout(() => document.getElementById('restTimer').classList.remove('active'), 2000);
+    }
+  }, 1000);
+}
+function updateTimerDisplay() {
+  const m = Math.floor(Math.abs(timerSeconds)/60), s = Math.abs(timerSeconds)%60;
+  document.getElementById('timerDisplay').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+}
+function addTime(sec) { timerSeconds += sec; if (timerSeconds<0) timerSeconds=0; updateTimerDisplay(); }
+function skipTimer() { clearInterval(timerInterval); document.getElementById('restTimer').classList.remove('active'); }
+
+// ═══════════════════════════════════════ SCREENS ═══════════════════════════════════════
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (name === 'home') { document.getElementById('homeScreen').classList.add('active'); document.getElementById('navHome').classList.add('active'); renderHome(); }
+  else if (name === 'history') { document.getElementById('historyScreen').classList.add('active'); document.getElementById('navHistory').classList.add('active'); renderHistory(); }
+  else if (name === 'settings') { document.getElementById('settingsScreen').classList.add('active'); document.getElementById('navSettings').classList.add('active'); renderSettings(); }
+  else if (name === 'workout') { document.getElementById('workoutScreen').classList.add('active'); document.getElementById('navHome').classList.add('active'); }
+}
+
+// ═══════════════════════════════════════ HOME ═══════════════════════════════════════
+
+function renderHome() {
+  document.getElementById('homeMotivation').textContent = MOTIVATION_QUOTES[Math.floor(Math.random()*MOTIVATION_QUOTES.length)];
+
+  // Week tabs (S1-S6)
+  const tabs = document.getElementById('weekTabs');
+  let tabHtml = '';
+  for (let w = 1; w <= TOTAL_WEEKS; w++) {
+    const complete = isWeekComplete(w), active = state.currentWeek === w;
+    tabHtml += `<button class="week-tab ${active?'active':''} ${complete?'complete':''}" onclick="selectWeek(${w})">S${w}${complete?'<span class="wcheck">✓</span>':''}</button>`;
+  }
+  tabs.innerHTML = tabHtml;
+
+  // Banner
+  const rir = RIR_BY_WEEK[state.currentWeek-1];
+  const mainDone = ['A','B'].filter(s => isSessionDone(state.currentWeek, s)).length;
+  document.getElementById('weekBanner').innerHTML =
+    `Semaine S${state.currentWeek} / 6 · RIR ${rir}<br><span style="font-size:12px;opacity:0.9;">${mainDone}/2 séances principales${isSessionDone(state.currentWeek,'C')?' · C bonus ✓':''}</span>`;
+
+  // Session cards
+  const grid = document.getElementById('sessionGrid');
+  grid.innerHTML = ['A','B','C'].map(key => {
+    const sess = SESSIONS[key];
+    const done = isSessionDone(state.currentWeek, key);
+    return `<div class="session-card ${done?'done':''} ${sess.optional?'optional':''}" onclick="startWorkout('${key}')">
+      ${done ? '<div class="session-check">✓</div>' : ''}
+      ${sess.optional ? '<div class="opt-badge">Optionnelle</div>' : ''}
+      <div class="letter">${key}</div>
+      <div class="label">${sess.name}</div>
+      <div class="session-status">${done ? 'Validée' : 'À faire'}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectWeek(week) { state.currentWeek = week; saveState(); renderHome(); }
+
+// ═══════════════════════════════════════ WORKOUT ═══════════════════════════════════════
+
+function startWorkout(sessionKey) {
+  const session = SESSIONS[sessionKey];
+  const rir = RIR_BY_WEEK[state.currentWeek-1];
+
+  state.activeWorkout = { sessionKey, week: state.currentWeek, sets: {}, wodResult: '', startTime: Date.now() };
+
+  session.exercises.forEach(exo => {
+    const lastData = getLastExoData(sessionKey, exo.id, state.currentWeek);
+    const suggestedWeight = lastData ? lastData.weight + exo.increment : exo.startWeight;
+    state.activeWorkout.sets[exo.id] = [];
+    for (let i = 0; i < exo.sets; i++) state.activeWorkout.sets[exo.id].push({reps:null, weight: suggestedWeight || '', done:false});
+  });
+
+  const motiv = MOTIVATION_QUOTES[Math.floor(Math.random()*MOTIVATION_QUOTES.length)];
+  let html = `
+    <button class="back-btn" onclick="confirmLeaveWorkout()">← Retour</button>
+    <div class="workout-header">
+      <h2>Séance ${sessionKey} — ${session.name}</h2>
+      <div class="meta">S${state.currentWeek}/6 · RIR ${rir}${session.optional?' · 🌸 Optionnelle':''}</div>
+    </div>
+    <div class="motivation-card">${motiv}</div>`;
+
+  // Warmup
+  html += `<div class="section-header">🔥 Échauffement</div><div class="card">`;
+  WARMUP.forEach(w => {
+    html += `<div class="warmup-item"><div class="warmup-bullet"></div>
+      <div class="warmup-text"><strong>${w.name}</strong> — ${w.duration}</div>
+      <a class="warmup-video" href="https://www.youtube.com/results?search_query=${w.yt}" target="_blank">📹</a></div>`;
+  });
+  html += `</div>`;
+
+  // Exercises
+  html += `<div class="section-header">💪 Exercices</div>`;
+  session.exercises.forEach(exo => {
+    const lastData = getLastExoData(sessionKey, exo.id, state.currentWeek);
+    const suggestedWeight = lastData ? lastData.weight + exo.increment : exo.startWeight;
+    let suggestionHtml = '';
+    if (lastData && suggestedWeight) {
+      const msg = CHARGE_MESSAGES[Math.floor(Math.random()*CHARGE_MESSAGES.length)];
+      suggestionHtml = `<div class="charge-suggestion"><span class="emoji">💡</span> ${msg.tpl.replace('{old}', lastData.weight).replace('{new}', suggestedWeight)}</div>`;
+    }
+    html += `<div class="exo-card" data-cat="${exo.cat}">
+      <div class="exo-top"><div>
+        <div class="exo-name">${exo.name}${exo.unilateral?' (chaque côté)':''}</div>
+        <div class="exo-focus">${exo.focus}</div>
+        <div class="exo-muscles">${exo.muscles}</div>
+      </div></div>
+      <div class="exo-params"><span>📐 ${exo.sets}×${exo.reps}</span><span>⏱ T: ${exo.tempo}</span><span>💤 ${exo.rest}s</span></div>
+      <div class="exo-actions">
+        <button class="exo-action-btn" onclick="showExoDetail('${sessionKey}','${exo.id}')">📖 Détail</button>
+        <a class="exo-action-btn" href="https://www.youtube.com/results?search_query=${exo.yt}" target="_blank" style="text-decoration:none;">📹 Vidéo</a>
+      </div>
+      ${suggestionHtml}
+      <div class="sets-grid" id="sets_${exo.id}">
+        ${Array.from({length: exo.sets}, (_, i) => renderSetRow(exo, i, suggestedWeight)).join('')}
+      </div>
+    </div>`;
+  });
+
+  // Core
+  if (session.core) {
+    html += `<div class="section-header">🧘 Core</div><div class="card"><div class="core-rounds">${session.core.rounds} tours</div><ul class="core-list">`;
+    session.core.exercises.forEach((c,i) => {
+      const yt = session.coreYt[i] ? `<a class="warmup-video" href="https://www.youtube.com/results?search_query=${session.coreYt[i]}" target="_blank" style="float:right;">📹</a>` : '';
+      html += `<li>${yt}${c}</li>`;
+    });
+    html += `</ul></div>`;
+  }
+  if (session.bonus) html += `<div class="card" style="font-size:12px;color:var(--text-light);">💡 ${session.bonus}</div>`;
+
+  // WOD
+  const wod = getWodForSession(state.currentWeek, sessionKey);
+  html += `<div class="section-header">🔥 WOD</div>
+    <div class="wod-card">
+      <div class="wod-title">${wod.name}</div>
+      <div class="wod-format">${wod.format}</div>
+      <div class="wod-detail">${wod.detail.replace(/\n/g,'<br>')}</div>
+      <div class="wod-why">${wod.why}</div>
+      ${wod.yt ? `<a class="exo-action-btn" href="https://www.youtube.com/results?search_query=${wod.yt}" target="_blank" style="text-decoration:none;margin-bottom:10px;display:inline-flex;">📹 Vidéo mouvement</a>` : ''}
+      <div class="wod-log"><input type="text" id="wodResult" placeholder="Résultat (temps, rounds, cal...)" value="${state.activeWorkout.wodResult||''}"></div>
+    </div>`;
+
+  html += `
+    <div class="score-card"><div class="score-label">Score de séance</div><div class="score-value" id="scoreValue">0.0</div><div class="score-label">/10</div></div>
+    <button class="finish-workout-btn" onclick="finishWorkout()">✅ Terminer la séance</button>
+    <div style="height:24px;"></div>`;
+
+  document.getElementById('workoutScreen').innerHTML = html;
+  showScreen('workout');
+  updateScore();
+}
+
+function renderSetRow(exo, idx, suggestedWeight) {
+  const setData = state.activeWorkout.sets[exo.id][idx];
+  const w = setData.weight || suggestedWeight || '';
+  return `<div class="set-row">
+    <div class="set-label">S${idx+1}</div>
+    <input class="set-input" type="number" inputmode="decimal" placeholder="${exo.repsTarget}" id="reps_${exo.id}_${idx}" value="${setData.reps||''}" onchange="updateSet('${exo.id}',${idx},'reps',this.value)">
+    <div class="set-unit">reps</div>
+    <input class="set-input" type="number" inputmode="decimal" placeholder="${w}" id="weight_${exo.id}_${idx}" value="${w}" onchange="updateSet('${exo.id}',${idx},'weight',this.value)">
+    <div class="set-unit">kg</div>
+    <div class="set-check ${setData.done?'done':''}" id="check_${exo.id}_${idx}" onclick="toggleSet('${exo.id}',${idx},${exo.rest})">${setData.done?'✓':''}</div>
+  </div>`;
+}
+
+function updateSet(exoId, setIdx, field, value) {
+  if (!state.activeWorkout) return;
+  state.activeWorkout.sets[exoId][setIdx][field] = parseFloat(value) || null;
+  updateScore();
+}
+
+function toggleSet(exoId, setIdx, restSeconds) {
+  if (!state.activeWorkout) return;
+  const set = state.activeWorkout.sets[exoId][setIdx];
+  set.done = !set.done;
+  if (set.done && !set.reps) { const inp = document.getElementById(`reps_${exoId}_${setIdx}`); set.reps = parseInt(inp.placeholder); inp.value = set.reps; }
+  if (set.done && !set.weight) { const inp = document.getElementById(`weight_${exoId}_${setIdx}`); if (inp.placeholder) { set.weight = parseFloat(inp.placeholder); inp.value = set.weight; } }
+  const check = document.getElementById(`check_${exoId}_${setIdx}`);
+  check.className = `set-check ${set.done?'done':''}`; check.textContent = set.done?'✓':'';
+  if (set.done && restSeconds) startTimer(restSeconds);
+  updateScore();
+}
+
+function updateScore() {
+  if (!state.activeWorkout) return;
+  const session = SESSIONS[state.activeWorkout.sessionKey];
+  let totalSets=0, doneSets=0, totalTargetReps=0, doneReps=0;
+  session.exercises.forEach(exo => {
+    (state.activeWorkout.sets[exo.id]||[]).forEach(s => {
+      totalSets++; totalTargetReps += exo.repsTarget;
+      if (s.done) { doneSets++; doneReps += (s.reps||0); }
+    });
+  });
+  const setRatio = totalSets>0 ? doneSets/totalSets : 0;
+  const repRatio = totalTargetReps>0 ? Math.min(doneReps/totalTargetReps,1) : 0;
+  const score = ((setRatio*0.6 + repRatio*0.4)*10).toFixed(1);
+  const el = document.getElementById('scoreValue'); if (el) el.textContent = score;
+  return parseFloat(score);
+}
+
+function finishWorkout() {
+  if (!state.activeWorkout) return;
+  const score = updateScore();
+  const wodInput = document.getElementById('wodResult');
+  const session = SESSIONS[state.activeWorkout.sessionKey];
+
+  session.exercises.forEach(exo => {
+    const doneSets = (state.activeWorkout.sets[exo.id]||[]).filter(s => s.done);
+    if (doneSets.length > 0) {
+      const maxWeight = Math.max(...doneSets.map(s => s.weight||0));
+      state.exerciseData[getExoKey(state.activeWorkout.sessionKey, exo.id, state.activeWorkout.week)] = {weight:maxWeight, sets:doneSets.map(s=>({reps:s.reps,weight:s.weight}))};
+    }
+  });
+
+  state.history.push({
+    date: new Date().toISOString(),
+    sessionKey: state.activeWorkout.sessionKey,
+    sessionName: session.name,
+    week: state.activeWorkout.week,
+    score: score,
+    wodResult: wodInput ? wodInput.value : '',
+    duration: Math.round((Date.now() - state.activeWorkout.startTime)/60000),
+    sets: state.activeWorkout.sets,
+  });
+  if (wodInput && wodInput.value) state.wodData[`wod_${state.activeWorkout.sessionKey}_w${state.activeWorkout.week}`] = wodInput.value;
+
+  const fw = state.activeWorkout.week, fs = state.activeWorkout.sessionKey;
+  state.activeWorkout = null;
+  saveState();
+  showCompletionModal(score, fs, fw);
+}
+
+function showCompletionModal(score, sessionKey, week) {
+  const weekDone = isWeekComplete(week);
+  const content = document.getElementById('modalContent');
+  let msg;
+  if (sessionKey === 'C') msg = `<div style="background:var(--success-light);border-radius:12px;padding:14px;margin-bottom:16px;color:#4a8a6a;font-weight:700;font-size:14px;">🌟 Séance bonus bouclée — physique complet cette semaine !</div>`;
+  else if (weekDone) msg = `<div style="background:var(--success-light);border-radius:12px;padding:14px;margin-bottom:16px;color:#4a8a6a;font-weight:700;font-size:14px;">🎉 Semaine S${week} validée !<br>Tes 2 séances principales sont faites.</div>`;
+  else { const missing = ['A','B'].filter(s=>!isSessionDone(week,s)).join(' et '); msg = `<div style="background:var(--blush);border-radius:12px;padding:12px;margin-bottom:16px;color:var(--rose-dark);font-size:13px;font-weight:600;">Plus que la séance ${missing} pour valider la semaine 💪</div>`; }
+  content.innerHTML = `
+    <div style="text-align:center;padding:8px 0;">
+      <div class="big-check">✓</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--rose-dark);margin-bottom:4px;">Séance validée !</h2>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:16px;">Séance ${sessionKey} · Semaine S${week}</div>
+      <div class="score-card" style="margin:0 0 16px;"><div class="score-label">Ton score</div><div class="score-value">${score}</div><div class="score-label">/10</div></div>
+      ${msg}
+      <button class="finish-workout-btn" onclick="document.getElementById('modal').classList.remove('active');showScreen('home');">Continuer</button>
+    </div>`;
+  document.getElementById('modal').classList.add('active');
+}
+
+function confirmLeaveWorkout() {
+  if (confirm('Quitter la séance ? Les données non sauvegardées seront perdues.')) { state.activeWorkout = null; showScreen('home'); }
+}
+
+// ═══════════════════════════════════════ EXO DETAIL ═══════════════════════════════════════
+
+function showExoDetail(sessionKey, exoId) {
+  const exo = SESSIONS[sessionKey].exercises.find(e => e.id === exoId);
+  if (!exo) return;
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">✕</button>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:2px;padding-right:40px;">${exo.name}</h2>
+    <div class="exo-focus" style="margin-bottom:2px;">${exo.focus}</div>
+    <div style="font-size:13px;color:var(--text-light);margin-bottom:16px;">${exo.muscles}</div>
+    <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <span class="exo-action-btn">📐 ${exo.sets}×${exo.reps}</span>
+      <span class="exo-action-btn">⏱ T: ${exo.tempo}</span>
+      <span class="exo-action-btn">💤 ${exo.rest}s</span>
+    </div>
+    ${exo.desc ? `<div style="font-size:14px;line-height:1.6;margin-bottom:16px;color:var(--text);">${exo.desc}</div>` : ''}
+    <a href="https://www.youtube.com/results?search_query=${exo.yt}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:var(--blush);border:1px solid var(--rose-light);border-radius:10px;padding:10px 16px;color:var(--rose-dark);text-decoration:none;font-weight:700;font-size:14px;">📹 Voir la vidéo</a>`;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal(event) { if (event.target === document.getElementById('modal')) document.getElementById('modal').classList.remove('active'); }
+
+// ═══════════════════════════════════════ HISTORY ═══════════════════════════════════════
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  if (state.history.length === 0) { list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-light);padding:32px;">Aucune séance enregistrée 🌸<br>Lance ta première séance !</div>`; return; }
+  list.innerHTML = state.history.map((h,idx)=>({h,idx})).reverse().map(({h,idx}) => {
+    const d = new Date(h.date);
+    const dateStr = d.toLocaleDateString('fr-FR', {weekday:'short', day:'numeric', month:'short'});
+    return `<div class="history-item">
+      <div class="left">
+        <div class="date">${dateStr} · S${h.week}</div>
+        <div class="session-name">Séance ${h.sessionKey} — ${h.sessionName}</div>
+        <div style="font-size:11px;color:var(--text-light);margin-top:2px;">${h.duration?h.duration+' min':''}${h.wodResult?' · WOD: '+h.wodResult:''}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+        <div class="score-badge">${h.score}</div>
+        <button class="exo-action-btn" onclick="showExport(${idx})" style="font-size:10px;padding:4px 8px;">📤 Export</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function generateReport(historyIdx) {
+  const h = state.history[historyIdx];
+  if (!h) return '';
+  const session = SESSIONS[h.sessionKey];
+  const rir = RIR_BY_WEEK[h.week-1];
+  const d = new Date(h.date);
+  const dateStr = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const sep = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  let r = `${sep}\n📊 RAPPORT DE SÉANCE\n${sep}\n\n`;
+  r += `📅 ${dateStr}\n📍 S${h.week}/6 · 🌸 Silhouette & Fessier Bombé\n⚙️ RIR ${rir}\n🏆 Score : ${h.score}/10\n\n── EXERCICES ──\n\n`;
+  let totalSets=0, doneSets=0, totalReps=0, actualReps=0;
+  session.exercises.forEach(exo => {
+    const sets = h.sets[exo.id] || [];
+    if (sets.length === 0) return;
+    r += `▸ ${exo.name} (${exo.muscles}) T:${exo.tempo}\n`;
+    sets.forEach((s,i) => {
+      totalSets++; totalReps += exo.repsTarget;
+      if (s.done) { doneSets++; actualReps += (s.reps||0);
+        const reps = s.reps!==null ? `${s.reps}r` : '—r';
+        const w = (s.weight!==null && s.weight!=='') ? `${s.weight}kg` : '0kg';
+        r += `  S${i+1}: ${reps} × ${w} ✅\n`;
+      } else r += `  S${i+1}: ⬜\n`;
+    });
+    r += `\n`;
+  });
+  if (h.wodResult) { const wod = getWodForSession(h.week, h.sessionKey); r += `── WOD ──\n${wod.name} (${wod.format})\nRésultat : ${h.wodResult}\n\n`; }
+  const setPct = totalSets>0 ? Math.round(doneSets/totalSets*100) : 0;
+  const repPct = totalReps>0 ? Math.round(actualReps/totalReps*100) : 0;
+  r += `── STATS ──\n📈 Séries: ${doneSets}/${totalSets} (${setPct}%) · Reps: ${repPct}%\n`;
+  if (h.duration) r += `⏱ Durée: ${h.duration} min\n`;
+  r += `\n${sep}\n💬 Colle dans Claude : "Analyse ma séance"\n${sep}`;
+  return r;
+}
+
+function showExport(historyIdx) {
+  const report = generateReport(historyIdx);
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('active')">✕</button>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px;padding-right:40px;">📤 Export séance</h2>
+    <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Copie ce texte et colle-le dans Claude pour une analyse détaillée</div>
+    <textarea id="exportText" readonly style="width:100%;height:280px;border:1.5px solid var(--rose-light);border-radius:10px;padding:12px;font-family:monospace;font-size:11px;background:var(--cream);color:var(--charcoal);resize:none;">${report}</textarea>
+    <button class="finish-workout-btn" onclick="copyExport()" style="margin-top:12px;">📋 Copier le rapport</button>`;
+  document.getElementById('modal').classList.add('active');
+}
+
+function copyExport() {
+  const ta = document.getElementById('exportText'); ta.select(); ta.setSelectionRange(0,99999);
+  const fb = () => { try { document.execCommand('copy'); alert('✅ Rapport copié !'); } catch(e) { alert('Sélectionne et copie (Ctrl+C / Cmd+C)'); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(()=>alert('✅ Rapport copié !')).catch(fb); else fb();
+}
+
+// ═══════════════════════════════════════ SETTINGS ═══════════════════════════════════════
+
+function renderSettings() {
+  const div = document.getElementById('progressInfo');
+  let doneMain=0, doneWeeks=0, doneBonus=0;
+  for (let w=1; w<=TOTAL_WEEKS; w++) {
+    if (isWeekComplete(w)) doneWeeks++;
+    if (isSessionDone(w,'A')) doneMain++;
+    if (isSessionDone(w,'B')) doneMain++;
+    if (isSessionDone(w,'C')) doneBonus++;
+  }
+  let html = '';
+  for (let w=1; w<=TOTAL_WEEKS; w++) {
+    const complete = isWeekComplete(w);
+    const a = isSessionDone(w,'A'), b = isSessionDone(w,'B'), c = isSessionDone(w,'C');
+    html += `<div class="setting-row">
+      <div><div class="setting-label">Semaine S${w}${complete?' ✓':''}</div>
+      <div class="setting-desc">A ${a?'✓':'·'} · B ${b?'✓':'·'} · C ${c?'✓':'·'} (bonus)</div></div>
+      <div style="font-weight:700;font-size:13px;color:${complete?'var(--success)':'var(--text-light)'};">${complete?'Complète':'En cours'}</div>
+    </div>`;
+  }
+  html += `<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--rose-light);text-align:center;">
+    <div style="font-size:13px;color:var(--text-light);">Total</div>
+    <div style="font-weight:700;font-size:16px;color:var(--rose-dark);">${doneMain}/12 séances · ${doneWeeks}/6 semaines · ${doneBonus} bonus</div></div>`;
+  div.innerHTML = html;
+}
+
+function resetAll() {
+  if (confirm('⚠️ Supprimer TOUTES les données ? Irréversible.')) {
+    if (confirm('Vraiment tout effacer ?')) { localStorage.removeItem('manon_silhouette_state'); state = defaultState(); showScreen('home'); }
+  }
+}
+
+// ═══════════════════════════════════════ INIT ═══════════════════════════════════════
+renderHome();
+</script>
+</body>
+</html>
